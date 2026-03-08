@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #0B0E14;
+  --bg-obsidian-light: #131822;
+  --bg-obsidian-mid: #1A2235;
+  --cyan-electric: #00E5FF;
+  --cyan-muted: #00B8CC;
+  --crimson-vivid: #FF3366;
+  --amber-warning: #FFAB00;
+  --teal-muted: #00BFA5;
+  --glass-border: rgba(0, 229, 255, 0.15);
+  --glass-bg: rgba(19, 24, 34, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--bg-obsidian);
+  color: #e2e8f0;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian-light);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.6);
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-[12px] bg-[rgba(19,24,34,0.7)] border border-[rgba(0,229,255,0.15)] rounded-xl shadow-[0_4px_30px_rgba(0,0,0,0.4)];
+  }
+
+  .glass-card-crimson {
+    @apply backdrop-blur-[12px] bg-[rgba(19,24,34,0.7)] border border-[rgba(255,51,102,0.25)] rounded-xl shadow-[0_4px_30px_rgba(255,51,102,0.15)];
+  }
+
+  .glass-card-amber {
+    @apply backdrop-blur-[12px] bg-[rgba(19,24,34,0.7)] border border-[rgba(255,171,0,0.25)] rounded-xl shadow-[0_4px_30px_rgba(255,171,0,0.15)];
+  }
+
+  .glow-text-cyan {
+    @apply text-[#00E5FF];
+    text-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+  }
+
+  .glow-text-crimson {
+    @apply text-[#FF3366];
+    text-shadow: 0 0 15px rgba(255, 51, 102, 0.5);
+  }
+
+  .glow-border-cyan {
+    border-color: rgba(0, 229, 255, 0.5);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.2), inset 0 0 15px rgba(0, 229, 255, 0.05);
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200;
+    background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 229, 255, 0.1));
+    border: 1px solid rgba(0, 229, 255, 0.4);
+    color: #00E5FF;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, rgba(0, 229, 255, 0.35), rgba(0, 229, 255, 0.2));
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+  }
+
+  .btn-danger {
+    @apply px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200;
+    background: linear-gradient(135deg, rgba(255, 51, 102, 0.2), rgba(255, 51, 102, 0.1));
+    border: 1px solid rgba(255, 51, 102, 0.4);
+    color: #FF3366;
+  }
+  .btn-danger:hover {
+    background: linear-gradient(135deg, rgba(255, 51, 102, 0.35), rgba(255, 51, 102, 0.2));
+    box-shadow: 0 0 20px rgba(255, 51, 102, 0.3);
+  }
+
+  .mono {
+    font-family: 'Fira Code', 'JetBrains Mono', monospace;
+  }
+
+  .status-dot-green {
+    @apply inline-block w-2 h-2 rounded-full bg-[#00BFA5];
+    box-shadow: 0 0 6px rgba(0, 191, 165, 0.8);
+  }
+
+  .status-dot-red {
+    @apply inline-block w-2 h-2 rounded-full bg-[#FF3366];
+    box-shadow: 0 0 6px rgba(255, 51, 102, 0.8);
+  }
+
+  .status-dot-amber {
+    @apply inline-block w-2 h-2 rounded-full bg-[#FFAB00];
+    box-shadow: 0 0 6px rgba(255, 171, 0, 0.8);
+  }
+
+  .risk-badge-critical {
+    @apply px-2 py-0.5 rounded text-xs font-mono font-bold;
+    background: rgba(255, 51, 102, 0.15);
+    border: 1px solid rgba(255, 51, 102, 0.4);
+    color: #FF3366;
+  }
+
+  .risk-badge-high {
+    @apply px-2 py-0.5 rounded text-xs font-mono font-bold;
+    background: rgba(255, 171, 0, 0.15);
+    border: 1px solid rgba(255, 171, 0, 0.4);
+    color: #FFAB00;
+  }
+
+  .risk-badge-medium {
+    @apply px-2 py-0.5 rounded text-xs font-mono font-bold;
+    background: rgba(0, 229, 255, 0.15);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    color: #00E5FF;
+  }
+
+  .risk-badge-low {
+    @apply px-2 py-0.5 rounded text-xs font-mono font-bold;
+    background: rgba(0, 191, 165, 0.15);
+    border: 1px solid rgba(0, 191, 165, 0.3);
+    color: #00BFA5;
+  }
+}
+
+/* Scanline overlay effect */
+.scanline::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(transparent, rgba(0, 229, 255, 0.05), transparent);
+  animation: scan 4s linear infinite;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100vh; }
+}
+
+/* Pulsing animations */
+@keyframes pulseRing {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.pulse-ring {
+  position: relative;
+}
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  animation: pulseRing 1.5s ease-out infinite;
+}
+
+/* Grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Terminal text effect */
+.terminal-text {
+  font-family: 'Fira Code', monospace;
+  color: #00E5FF;
+}
+
+/* Gradient text */
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #00E5FF, #00BFA5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-danger {
+  background: linear-gradient(135deg, #FF3366, #FFAB00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Table styles */
+.data-table th {
+  background: rgba(0, 229, 255, 0.05);
+  border-bottom: 1px solid rgba(0, 229, 255, 0.15);
+  color: rgba(0, 229, 255, 0.8);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.75rem 1rem;
+}
+
+.data-table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 0.75rem 1rem;
+}
+
+.data-table tr:hover td {
+  background: rgba(0, 229, 255, 0.03);
+}
+
+/* Custom range slider */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(0, 229, 255, 0.2);
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #00E5FF;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(0, 229, 255, 0.6);
+}
